@@ -1,0 +1,73 @@
+direction: right
+
+# Styling Classes
+classes: {
+  actor: {
+    style: {
+      fill: "#E1F5FE"
+      stroke: "#0288D1"
+      border-radius: 8
+    }
+  }
+  gateway: {
+    style: {
+      fill: "#FFF3E0"
+      stroke: "#F57C00"
+      border-radius: 8
+    }
+  }
+  service: {
+    style: {
+      fill: "#E8F5E9"
+      stroke: "#388E3C"
+      border-radius: 8
+    }
+  }
+  storage: {
+    shape: cylinder
+    style: {
+      fill: "#E0F2F1"
+      stroke: "#00796B"
+    }
+  }
+}
+
+client: "Client Application" {
+  class: actor
+}
+
+gateway: "API Gateway" {
+  class: gateway
+  auth: "Auth & HMAC\nValidator"
+  rate_limit: "Rate Limiter"
+  
+  auth -> rate_limit: "Verify token & signature"
+}
+
+backend: "Backend Server" {
+  class: service
+  controller: "Score Update Controller"
+}
+
+db: "Database\n(PostgreSQL)" {
+  class: storage
+}
+
+cache: "Redis DB\n(ZSET & PubSub)" {
+  class: storage
+}
+
+ws: "WebSocket Service" {
+  class: service
+}
+
+client -> gateway.auth: "1. POST /api/v1/scores\n(Payload + HMAC + JWT)"
+client <-> ws: "Live leaderboard updates"
+
+gateway.rate_limit -> backend.controller: "2. Forward request"
+
+backend.controller -> db: "3. Save score to persistent db"
+backend.controller -> cache: "4. ZINCRBY / ZADD"
+
+cache -> ws: "5. Pub/Sub Notification"
+ws -> client: "6. Push top 10 scores"

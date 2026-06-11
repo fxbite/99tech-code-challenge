@@ -1,26 +1,125 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fancy Form</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fancy Crypto Swap</title>
 
-  <!-- You may add more stuff here -->
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome for UI Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <link href="style.css" rel="stylesheet" />
 </head>
 
 <body>
+  <div class="glow-bg"></div>
 
-  <!-- You may reorganise the whole HTML, as long as your form achieves the same effect. -->
-  <form onsubmit="return !1">
-    <h5>Swap</h5>
-    <label for="input-amount">Amount to send</label>
-    <input id="input-amount" />
+  <div class="swap-container">
+    <div class="swap-card">
+      <div class="card-header">
+        <h2>Swap</h2>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
 
-    <label for="output-amount">Amount to receive</label>
-    <input id="output-amount" />
+      <form id="swap-form" onsubmit="return false;">
+        <!-- INPUT SECTION -->
+        <div class="input-group">
+          <div class="group-header">
+            <label for="input-amount">Pay</label>
+            <span class="balance">Balance: 12.50</span>
+          </div>
+          <div class="input-row">
+            <input type="number" id="input-amount" placeholder="0.0" min="0" step="any" required autocomplete="off">
+            <div class="custom-select" id="from-currency-select">
+              <div class="select-trigger">
+                <img class="token-icon" src="https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/ETH.svg" alt="ETH" onerror="this.src='https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/USD.svg'">
+                <span class="token-symbol">ETH</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="select-dropdown">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="search-input" placeholder="Search name or symbol...">
+                </div>
+                <div class="options-list" id="from-options-list">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="usd-value" id="from-usd-val">~$0.00</div>
+        </div>
 
-    <button>CONFIRM SWAP</button>
-  </form>
+        <!-- SWAP ARROW -->
+        <div class="arrow-container">
+          <button type="button" id="switch-currencies" class="arrow-btn" title="Switch currencies">
+            <i class="fa-solid fa-arrow-down-up-across-line"></i>
+          </button>
+        </div>
+
+        <!-- OUTPUT SECTION -->
+        <div class="input-group">
+          <div class="group-header">
+            <label for="output-amount">Receive</label>
+            <span class="balance">Balance: 0.00</span>
+          </div>
+          <div class="input-row">
+            <input type="text" id="output-amount" placeholder="0.0" readonly>
+            <div class="custom-select" id="to-currency-select">
+              <div class="select-trigger">
+                <img class="token-icon" src="https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/USDC.svg" alt="USDC" onerror="this.src='https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/USD.svg'">
+                <span class="token-symbol">USDC</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="select-dropdown">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="search-input" placeholder="Search name or symbol...">
+                </div>
+                <div class="options-list" id="to-options-list">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="usd-value" id="to-usd-val">~$0.00</div>
+        </div>
+
+        <!-- EXCHANGE RATE INFO -->
+        <div class="rate-info-box" id="rate-info">
+          <div class="rate-text">1 ETH = 1645.93 USDC</div>
+          <div class="price-impact">Low Price Impact</div>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div id="error-message" class="alert-box error hidden">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span class="text">Invalid input amount</span>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div id="success-message" class="alert-box success hidden">
+          <i class="fa-solid fa-circle-check"></i>
+          <span class="text">Swap Confirmed successfully!</span>
+        </div>
+
+        <!-- ACTION BUTTON -->
+        <button type="submit" id="swap-button" class="swap-submit-btn">
+          <span>CONFIRM SWAP</span>
+          <i class="fa-solid fa-spinner fa-spin hidden" id="spinner"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 

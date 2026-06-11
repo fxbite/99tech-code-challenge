@@ -1,0 +1,24 @@
+meta {
+  name: Update Resource
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/v1/resources/{{createdId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Updated Bruno Test Item",
+    "status": "inactive"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq "Updated Bruno Test Item"
+  res.body.status: eq "inactive"
+}
